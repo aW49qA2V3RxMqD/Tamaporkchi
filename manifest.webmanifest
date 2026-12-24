@@ -1,6 +1,6 @@
 {
-  "name": "Clawdagotchi",
-  "short_name": "Clawdagotchi",
+  "name": "Tamaporkchi",
+  "short_name": "Tamaporkchi",
   "description": "A pocket ASCII pig that lives in your browser.",
   "start_url": "./",
   "scope": "./",

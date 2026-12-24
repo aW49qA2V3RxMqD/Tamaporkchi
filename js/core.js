@@ -214,7 +214,7 @@
     return "NEUTRAL";
   }
 
-  root.ClawdCore = {
+  root.PorkCore = {
     MIN: MIN, DAY: DAY, MAX_POOPS: MAX_POOPS, FOODS: FOODS, STAGES: STAGES,
     newPet: newPet, cleanName: cleanName, sanitize: sanitize, age: age, stage: stage,
     advance: advance, feed: feed, wash: wash, scoop: scoop, toggleSleep: toggleSleep,

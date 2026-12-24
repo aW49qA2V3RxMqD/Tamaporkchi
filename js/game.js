@@ -2,8 +2,9 @@
 (function () {
   "use strict";
 
-  var C = window.ClawdCore;
+  var C = window.PorkCore;
   // Every github.io project of one user shares the same storage, hence the prefix.
+  // It is the game's first name: changing it would lose everyone's pig.
   var PET_KEY = "clawdagotchi.pet", SET_KEY = "clawdagotchi.settings";
 
   // Colours from the CYD build (name, foreground, background), in RGB565.
@@ -66,7 +67,7 @@
 
   var set = loadSettings();
   var pet = C.sanitize(read(PET_KEY), Date.now());
-  var scene = new window.ClawdScene($("screen"));
+  var scene = new window.PorkScene($("screen"));
   var nextPhrase = 0, stageName = "", wasSick = false;
 
   // --- sound --------------------------------------------------------------

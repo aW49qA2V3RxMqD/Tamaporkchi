@@ -50,7 +50,7 @@
   };
 
   P.char = function (ch, x, y, s, c) {
-    var i = (ch.charCodeAt(0) - 32) * 10, font = window.CLAWD_FONT;
+    var i = (ch.charCodeAt(0) - 32) * 10, font = window.PORK_FONT;
     if (i < 0 || i + 10 > font.length) return;
     this.ctx.fillStyle = c;
     for (var col = 0; col < 5; col++) {
@@ -378,6 +378,6 @@
     return h.left > 0;
   };
 
-  window.ClawdScene = Scene;
-  window.ClawdScene.W = W;
+  window.PorkScene = Scene;
+  window.PorkScene.W = W;
 })();

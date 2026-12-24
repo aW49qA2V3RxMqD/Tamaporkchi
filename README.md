@@ -1,4 +1,4 @@
-# Clawdagotchi
+# Tamaporkchi
 
 > **Inspired by [M5PORKCHOP](https://github.com/0ct0sec/M5PORKCHOP), created by
 > [0ct0sec](https://github.com/0ct0sec).** The pig, its animations and most of its lines are their
@@ -55,7 +55,7 @@ If you add or rename files, update the `FILES` list in `sw.js`.
 
 ## Inspired by M5PORKCHOP
 
-Clawdagotchi would not exist without **[M5PORKCHOP](https://github.com/0ct0sec/M5PORKCHOP)**, a project
+Tamaporkchi would not exist without **[M5PORKCHOP](https://github.com/0ct0sec/M5PORKCHOP)**, a project
 created by **[0ct0sec](https://github.com/0ct0sec)**.
 
 ### What is it?
@@ -96,13 +96,13 @@ The [original README](https://github.com/0ct0sec/M5PORKCHOP#readme) is worth rea
 > M5PORKCHOP is for educational and authorized use only: use it on your own systems or with explicit
 > written permission. Some modes transmit and can disrupt nearby devices.
 
-### What Clawdagotchi takes from it
+### What Tamaporkchi takes from it
 
 The pig's faces, body, grass, animations, themes and most of its phrases. They were adapted from the
 version for the ESP32 "Cheap Yellow Display" (CYD),
 [Porkchop-cyd-Port](https://github.com/Xombi3/Porkchop-cyd-Port) by xom.
 
-**None of the Wi-Fi or Bluetooth features are here.** Clawdagotchi is only a virtual pet: it doesn't scan,
+**None of the Wi-Fi or Bluetooth features are here.** Tamaporkchi is only a virtual pet: it doesn't scan,
 capture or send anything. The tamagotchi part (feeding, washing, sleeping, growing up, the truffle hunt)
 was made for this game. It is a fan project, not an official part of M5PORKCHOP.
 
