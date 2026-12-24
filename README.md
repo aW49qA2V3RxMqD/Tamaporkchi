@@ -19,10 +19,17 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies, no network calls
 Open `index.html` in a browser, on a computer or a phone.
 
 - **FEED / WASH / SCOOP / SLEEP / MEDS** keep the five stats up. Highlighted buttons need attention.
-- **PLAY** is a 30 second truffle hunt: drag, or use the arrow keys. Catch truffles (1) and `$` (5), dodge `X` (-3).
-  Every 3 points earn a truffle, which buys better food.
+- **PLAY** has three games. All of them win truffles, which buy better food.
+  - **Truffle hunt:** drag or use the arrow keys. Catch truffles (1) and `$` (5), dodge `X` (-3).
+  - **Warhog run:** tap or press space to jump over the antennas.
+  - **Spectrum:** tap or press space when the signal is between the brackets.
 - **Tap the pig** to pet it.
 - It grows from piglet to shoat after 1 day, and to hog after 3 days.
+- **The weather follows its mood:** clear when it's happy, clouds and rain when it isn't, storms when it's miserable.
+- **The rank bar** opens your rank, three daily demands and the trophies. There are 50 levels with the original
+  M5PORKCHOP ranks. Levels unlock themes. Rank and trophies are yours: they survive a pig's death.
+- **A fruit tree** grows during the first day, then ripens a free apple every 3 hours. Tap it to pick them.
+- Some things are left for you to find. One of them may be a barn.
 - **MENU** has the CYD themes and pig colours, sound, renaming and backup codes.
 - Keyboard: `1`-`6` for the buttons, `P` to pet.
 
@@ -48,7 +55,10 @@ If you add or rename files, update the `FILES` list in `sw.js`.
 | File | What it does |
 | --- | --- |
 | `js/core.js` | Game rules (needs, growth, food, saves) |
-| `js/pig.js` | Pig, scenery and truffle hunt drawing |
+| `js/progress.js` | Ranks, daily demands, trophies, theme unlocks |
+| `js/pig.js` | Pig and grass drawing |
+| `js/sky.js` | Weather, fruit tree and visitors |
+| `js/games.js` | The three mini-games |
 | `js/game.js` | Buttons, input, sound, saving |
 | `js/font.js` | The 5x7 font the pig is made of |
 | `sw.js`, `manifest.webmanifest` | Offline copy and install support when hosted |
@@ -98,12 +108,13 @@ The [original README](https://github.com/0ct0sec/M5PORKCHOP#readme) is worth rea
 
 ### What Tamaporkchi takes from it
 
-The pig's faces, body, grass, animations, themes and most of its phrases. They were adapted from the
+The pig's faces, body, grass, animations, themes, rank names and most of its phrases, plus the ideas for
+the mood weather, daily demands, trophies and fruit tree. They were adapted from the
 version for the ESP32 "Cheap Yellow Display" (CYD),
 [Porkchop-cyd-Port](https://github.com/Xombi3/Porkchop-cyd-Port) by xom.
 
 **None of the Wi-Fi or Bluetooth features are here.** Tamaporkchi is only a virtual pet: it doesn't scan,
-capture or send anything. The tamagotchi part (feeding, washing, sleeping, growing up, the truffle hunt)
+capture or send anything. The tamagotchi part (feeding, washing, sleeping, growing up, the mini-games)
 was made for this game. It is a fan project, not an official part of M5PORKCHOP.
 
 **If you like the pig, go and star [the original](https://github.com/0ct0sec/M5PORKCHOP), or

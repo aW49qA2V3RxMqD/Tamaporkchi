@@ -33,7 +33,9 @@
     this.nextBlink = now + 4000; this.nextLook = now + 3000; this.nextWalk = now + 9000;
     this.nextEar = now + 8000; this.nextSniff = now + 6000;
     this.parts = []; this.food = null; this.bubble = ""; this.bubbleUntil = 0;
+    this.lift = 0; this.scroll = 0; this.treeUp = false; this.treeShakeAt = -1e9; this.game = null;
     this.blades = []; this.stars = [];
+    this.initSky();
     for (var i = 0; i < BLADES; i++) {
       this.blades.push({ h: irand(8, 26), lean: irand(-4, 5) });
     }
@@ -67,7 +69,7 @@
 
   // --- pig -------------------------------------------------------------
   P.pigWidth = function () { return 36 * this.size; };
-  P.maxX = function () { return W - this.pigWidth() - 6 * this.size; };
+  P.maxX = function () { return W - this.pigWidth() - 6 * this.size - (this.treeUp ? 40 : 0); };
   P.minX = function () { return 6 * this.size; };
 
   P.pigLine = function (line, x, y, kind) {
@@ -107,7 +109,8 @@
     var ts = this.size, lh = Math.floor(22 * ts / 3), right = this.faceRight, dy = 0, dx = 0;
     var jt = (now - this.jumpAt) / 400;
     var walking = this.walk || this.moving;
-    if (jt >= 0 && jt < 1) dy = -4 * jt * (1 - jt) * 5 * ts;
+    if (this.lift > 0) dy = -this.lift;
+    else if (jt >= 0 && jt < 1) dy = -4 * jt * (1 - jt) * 5 * ts;
     else if (walking) dy = [0, -4, -1, -3][Math.floor(now / 80) % 4];
     else if (!this.still) dy = -Math.floor((1500 - Math.abs(now % 3000 - 1500)) * 3 / 1500);
     if (now - this.shakeAt < 400) dx = Math.floor(now / 50) % 2 ? 3 : -3;
@@ -145,9 +148,10 @@
     this.rect(0, GROUND, W, PX, this.fg);
     var ts = this.size, left = this.x + 3 * ts, right = this.x + 33 * ts;
     var mid = (left + right) / 2, half = (right - left) / 2;
-    var onGround = now - this.jumpAt > 400 && !this.hidePig;
-    for (var i = 0; i < BLADES; i++) {
-      var b = this.blades[i], cx = i * STRIDE, h = b.h * (0.3 + 0.175 * ts), lean = b.lean;
+    var onGround = now - this.jumpAt > 400 && !this.hidePig && !(this.lift > 0);
+    var roll = Math.floor(this.scroll), first = Math.floor(roll / STRIDE), wind = this.windLean(now);
+    for (var i = 0; i <= BLADES; i++) {
+      var b = this.blades[(i + first) % BLADES], cx = i * STRIDE - roll % STRIDE, h = b.h * (0.3 + 0.175 * ts), lean = b.lean + wind;
       var wave = (now + i * 197) % 2500;
       if (!this.still) lean += ((wave < 1250 ? wave - 625 : 1875 - wave) * PX) / 625;
       var under = onGround && cx >= left && cx <= right;
@@ -177,7 +181,7 @@
 
   P.drawPoops = function (now, n) {
     for (var i = 0; i < n; i++) {
-      var x = [284, 8, 244, 48][i], y = GROUND - 24, w = this.still ? 0 : Math.floor(now / 400 + i) % 2;
+      var x = [8, 224, 48, 184][i], y = GROUND - 24, w = this.still ? 0 : Math.floor(now / 400 + i) % 2;
       this.rect(x - 4, y - 8, 36, 32, this.bg);     // clears the grass behind it
       this.sprite(POOP, x, y, PX, this.fg);
       this.sprite(w ? ["#...#", ".#.#."] : [".#.#.", "#...#"], x + 4, y - 16, PX, this.fg);
@@ -231,6 +235,7 @@
     var head = this.x + this.pigWidth() / 2;
     var x = Math.round(Math.max(4, Math.min(W - w - 4, head - w / 2)));
     var y = Math.max(4, this.pigTop() - h - 22);
+    this.rect(x - 2, y - 2, w + 4, h + 4, this.bg);        // keeps it readable over clouds
     this.rect(x + 2, y, w - 4, h, this.fg);
     this.rect(x, y + 2, w, h - 4, this.fg);
     this.rect(head - 4, y + h, 8, 4, this.fg);
@@ -297,9 +302,13 @@
     }
   };
 
-  // s: {mood, asleep, poops, night, dead}
+  // s: {mood, asleep, poops, night, dead, happy, tree (0-1), fruit}
   P.draw = function (now, s) {
+    var fg = this.fg, bg = this.bg, ink = this.ink;
     this.hidePig = s.dead;
+    this.treeUp = s.tree > 0.2;
+    this.updateSky(now, s.dead ? 100 : s.happy);
+    if (!s.dead && this.flashing(now)) { this.fg = this.ink = bg; this.bg = fg; }
     this.rect(0, 0, W, H, this.bg);
     if (s.night || s.asleep || s.dead) this.drawStars(now);
     if (s.dead) {
@@ -310,6 +319,10 @@
       this.text("(00)", 136, 142, 2, this.bg);
       return;
     }
+    this.updateHorse(now, !s.asleep);
+    this.drawWeather(now);
+    this.drawHorse(now);
+    this.drawTree(now, s.tree, s.fruit);
     this.idle(now, s.mood, s.asleep);
     this.drawPig(now, now < this.excitedUntil && !s.asleep ? "EXCITED" : s.mood);
     this.drawGrass(now);
@@ -317,67 +330,10 @@
     this.drawFood(now);
     this.drawParts(now);
     this.drawBubble(now);
+    this.drawToast(now);
+    this.fg = fg; this.bg = bg; this.ink = ink;
   };
 
-  // --- truffle hunt mini-game ---------------------------------------------
-  // Catch truffles (1) and golden $ (5), dodge X (-3). 30 seconds.
-  P.startHunt = function (onEvent) {
-    var now = performance.now();
-    this.walk = null; this.food = null; this.parts = []; this.bubble = "";
-    this.hunt = { left: 30, last: now, next: 0.6, score: 0, items: [], target: this.x, dir: 0, on: onEvent };
-    this.realSize = this.size;
-    this.size = Math.min(3, this.size);
-  };
-
-  P.endHunt = function () {
-    var score = this.hunt.score;
-    this.hunt = null; this.moving = 0; this.size = this.realSize;
-    this.nextWalk = performance.now() + 8000;
-    return score;
-  };
-
-  // Returns false when the time is up.
-  P.drawHunt = function (now) {
-    var h = this.hunt, dt = Math.min(0.05, (now - h.last) / 1000), self = this;
-    h.last = now; h.left -= dt; h.next -= dt;
-    var min = 0, max = W - this.pigWidth(), speed = 230 * dt;
-    if (h.dir) h.target = Math.max(min, Math.min(max, this.x + h.dir * 40));
-    var d = Math.max(min, Math.min(max, h.target)) - this.x;
-    this.moving = Math.abs(d) > 1 ? 1 : 0;
-    if (this.moving) { this.faceRight = d > 0; this.x += Math.sign(d) * Math.min(speed, Math.abs(d)); }
-
-    var hard = 1 - h.left / 30;
-    if (h.next <= 0) {
-      var r = Math.random();
-      h.items.push({ x: irand(8, W - 24), y: 24, v: rand(60, 90) + hard * 70,
-        kind: r < 0.07 ? "gold" : r < 0.32 + hard * 0.12 ? "bad" : "good" });
-      h.next = rand(0.45, 0.8) - hard * 0.25;
-    }
-    var top = this.pigTop(), l = this.x, rgt = this.x + this.pigWidth();
-    h.items = h.items.filter(function (it) {
-      it.y += it.v * dt;
-      if (it.y + 14 > top + 6 && it.y < GROUND - 8 && it.x + 14 > l && it.x < rgt) {
-        h.score = Math.max(0, h.score + (it.kind === "good" ? 1 : it.kind === "gold" ? 5 : -3));
-        if (it.kind === "bad") self.shake(); else self.excite(300);
-        h.on(it.kind);
-        return false;
-      }
-      return it.y < GROUND - 12;
-    });
-
-    this.rect(0, 0, W, H, this.bg);
-    this.drawPig(now, now < this.excitedUntil ? "EXCITED" : "HUNTING");
-    this.drawGrass(now);
-    h.items.forEach(function (it) {
-      if (it.kind === "good") self.sprite(TRUFFLE, it.x, it.y, PX, self.fg);
-      else self.char(it.kind === "gold" ? "$" : "X", it.x, Math.round(it.y), 3, self.fg);
-    });
-    this.text("SCORE " + h.score, 6, 5, 2, this.fg);
-    var tl = Math.max(0, Math.ceil(h.left)) + "s";
-    this.text(tl, W - 6 - tl.length * 12, 5, 2, this.fg);
-    return h.left > 0;
-  };
 
   window.PorkScene = Scene;
-  window.PorkScene.W = W;
 })();

@@ -1,8 +1,8 @@
 // Keeps a copy of the game so the hosted version opens without a connection.
 // Online: always the newest files. Offline: the last copy.
 const PREFIX = "tamaporkchi-";
-const CACHE = PREFIX + "v1";
-const FILES = ["./", "index.html", "css/style.css", "js/font.js", "js/core.js", "js/pig.js",
+const CACHE = PREFIX + "v2";
+const FILES = ["./", "index.html", "css/style.css", "js/font.js", "js/core.js", "js/progress.js", "js/pig.js", "js/sky.js", "js/games.js",
   "js/game.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

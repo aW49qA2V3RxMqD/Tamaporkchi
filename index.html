@@ -21,6 +21,10 @@
     <button type="button" id="b-menu">MENU</button>
   </header>
 
+  <button type="button" id="b-rank" aria-label="Rank, demands and trophies">
+    <span id="rank"></span><span class="bar"><i id="xp"></i></span><span>DEMANDS</span>
+  </button>
+
   <canvas id="screen" width="320" height="192" role="img" aria-label="Your pig. Tap it to pet it."></canvas>
 
   <div class="controls">
@@ -50,7 +54,7 @@
     <h2 id="t-new">A PIGLET APPEARS</h2>
     <label class="field">Name it
       <input id="newName" maxlength="12" placeholder="PORKCHOP" autocomplete="off" spellcheck="false"></label>
-    <p>Feed it, wash it, scoop up after it and let it sleep. PLAY hunts truffles, which buy better food.
+    <p>Feed it, wash it, scoop up after it and let it sleep. PLAY wins truffles, which buy better food.
       Tap the pig to pet it.</p>
     <button type="submit">ADOPT</button>
   </form>
@@ -62,6 +66,29 @@
   <button type="button" data-close>BACK</button>
 </dialog>
 
+<dialog id="d-play" aria-labelledby="t-play">
+  <h2 id="t-play">PLAY</h2>
+  <div class="stack games">
+    <button type="button" data-game="hunt"><b>TRUFFLE HUNT</b>
+      <span>Drag to catch truffles and $, dodge X. Best: <i id="best-hunt"></i></span></button>
+    <button type="button" data-game="run"><b>WARHOG RUN</b>
+      <span>Tap to jump the antennas. Best: <i id="best-run"></i>m</span></button>
+    <button type="button" data-game="spec"><b>SPECTRUM</b>
+      <span>Tap when the signal is in the brackets. Best: <i id="best-spec"></i></span></button>
+  </div>
+  <button type="button" data-close>BACK</button>
+</dialog>
+
+<dialog id="d-rank" aria-labelledby="rankTitle">
+  <h2 id="rankTitle" tabindex="-1" autofocus></h2>
+  <p id="rankInfo"></p>
+  <h3>PIG DEMANDS (TODAY)</h3>
+  <ul id="demands"></ul>
+  <h3>TROPHIES <span id="trophyCount"></span></h3>
+  <ul id="trophies"></ul>
+  <button type="button" data-close>BACK</button>
+</dialog>
+
 <dialog id="d-menu" aria-labelledby="t-menu">
   <h2 id="t-menu">MENU</h2>
   <label class="field">Name <input id="rename" maxlength="12" autocomplete="off" spellcheck="false"></label>
@@ -69,8 +96,7 @@
   <label class="field">Pig colour <select id="pigColor"></select></label>
   <label class="check"><input type="checkbox" id="filled"> Filled pig</label>
   <label class="check"><input type="checkbox" id="sound"> Sound</label>
-  <p>Best truffle hunt: <b id="best">0</b></p>
-  <p>Keyboard: 1-6 for the buttons, P to pet, arrows to hunt.</p>
+  <p>Keyboard: 1-6 for the buttons, P to pet, arrows to hunt, space to jump or lock.</p>
   <label class="field">Backup code
     <textarea id="backup" rows="2" autocomplete="off" spellcheck="false"></textarea></label>
   <p id="backupMsg" role="status"></p>
@@ -93,7 +119,10 @@
 <noscript>The pig needs JavaScript to live.</noscript>
 <script src="js/font.js"></script>
 <script src="js/core.js"></script>
+<script src="js/progress.js"></script>
 <script src="js/pig.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/games.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

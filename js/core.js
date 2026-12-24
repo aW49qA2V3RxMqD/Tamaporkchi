@@ -28,6 +28,10 @@
     { name: "HOG",    from: 3 * DAY, size: 4 }
   ];
 
+  var TREE_GROW = 24 * 60;       // minutes until the fruit tree is full size
+  var FRUIT_EVERY = 180;         // minutes per apple after that
+  var MAX_FRUIT = 3;
+
   function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
 
   function newPet(name, now) {
@@ -35,7 +39,7 @@
       v: 1, name: cleanName(name), born: now, last: now, alive: true, diedAt: 0,
       food: 70, fun: 70, clean: 90, energy: 85, health: 100,
       weight: 1.5, truffles: 3, poops: 0, sick: false, asleep: false,
-      best: 0, games: 0
+      best: 0, games: 0, tree: 0, fruit: 0, apples: 0
     };
   }
 
@@ -60,6 +64,10 @@
     num("poops", 0, MAX_POOPS);
     num("best", 0, 99999);
     num("games", 0, 1e9);
+    num("tree", 0, TREE_GROW);
+    num("fruit", 0, MAX_FRUIT);
+    num("apples", 0, 999);
+    p.apples = Math.floor(p.apples);
     p.truffles = Math.floor(p.truffles);
     p.poops = Math.floor(p.poops);
     p.sick = raw.sick === true;
@@ -79,6 +87,8 @@
   // Advance by m minutes (m <= 1). away: nobody was looking after the pig.
   function step(p, m, away, rnd) {
     var r = m * (away ? AWAY_RATE : 1);
+    if (p.tree < TREE_GROW) p.tree = Math.min(TREE_GROW, p.tree + m);
+    else p.fruit = Math.min(MAX_FRUIT, p.fruit + m / FRUIT_EVERY);
     if (p.asleep) {
       p.food -= 0.08 * r;
       p.clean -= 0.04 * r;
@@ -127,34 +137,51 @@
 
   // Actions return {ok, msg}. They never touch the page.
   function no(msg) { return { ok: false, msg: msg }; }
-  function yes(msg) { return { ok: true, msg: msg }; }
+  // gain: how much good it did, for XP.
+  function yes(msg, gain) { return { ok: true, msg: msg, gain: gain || 0 }; }
+
+  // Apples from the tree are free.
+  function price(p, id) { return id === "apple" && p.apples > 0 ? 0 : FOODS[id].cost; }
 
   function feed(p, id) {
     var f = FOODS[id];
     if (!f) return no("that's not food");
     if (p.asleep) return no("zzz... let pig sleep");
-    if (p.truffles < f.cost) return no("need more truffles. go hunt");
+    if (p.truffles < price(p, id)) return no("need more truffles. go hunt");
     if (p.food > 95) return no("pig is stuffed");
-    p.truffles -= f.cost;
+    var had = p.food;
+    p.truffles -= price(p, id);
+    if (id === "apple" && p.apples > 0) p.apples--;
     p.food = clamp(p.food + f.food, 0, 100);
     p.fun = clamp(p.fun + f.fun, 0, 100);
     p.health = clamp(p.health + f.health, 1, 100);
     p.weight = clamp(p.weight + f.weight, 0.5, 999);
-    return yes("nom nom nom");
+    return yes("nom nom nom", p.food - had);
   }
 
   function wash(p) {
     if (p.asleep) return no("zzz... let pig sleep");
     if (p.clean > 97) return no("already squeaky clean");
+    var dirt = 100 - p.clean;
     p.clean = 100;
-    return yes("mud life... paused");
+    return yes("mud life... paused", dirt);
   }
 
   function scoop(p) {
     if (!p.poops) return no("nothing to scoop");
+    var n = p.poops;
     p.poops = 0;
     p.clean = clamp(p.clean + 8, 0, 100);
-    return yes("barn sorted proper");
+    return yes("barn sorted proper", n);
+  }
+
+  function harvest(p) {
+    var n = Math.floor(p.fruit);
+    if (p.tree < TREE_GROW) return no("tree still growin");
+    if (!n) return no("no apples yet");
+    p.fruit -= n;
+    p.apples += n;
+    return yes("got " + n + " apple" + (n > 1 ? "s" : ""), n);
   }
 
   function toggleSleep(p) {
@@ -170,10 +197,11 @@
 
   function heal(p) {
     if (!p.sick) return no("pig ain't sick");
+    var before = p.health;
     p.sick = false;
     p.health = clamp(p.health + 25, 0, 100);
     p.fun = clamp(p.fun - 5, 0, 100);
-    return yes("yuck. better tho");
+    return yes("yuck. better tho", before);
   }
 
   function pet(p) {
@@ -189,18 +217,31 @@
     return yes("");
   }
 
-  function finishGame(p, score) {
-    score = Math.max(0, Math.floor(score));
-    var won = Math.floor(score / 3);
-    var record = score > p.best;
+  // Per game: points per truffle, points per bit of fun, and the least score that counts.
+  var GAMES = {
+    hunt: { name: "TRUFFLE HUNT", per: 3, fun: 1, min: 1 },
+    run:  { name: "WARHOG RUN", per: 60, fun: 30, min: 50 },
+    spec: { name: "SPECTRUM", per: 2, fun: 0.5, min: 1 }
+  };
+  function finishGame(p, kind, score) {
+    var g = GAMES[kind], counts = score >= g.min, won = Math.floor(score / g.per);
     p.truffles += won;
-    p.best = Math.max(p.best, score);
-    p.games++;
-    p.fun = clamp(p.fun + 12 + Math.min(28, score), 0, 100);
-    p.energy = clamp(p.energy - 7, 0, 100);
-    p.food = clamp(p.food - 3, 0, 100);
-    p.weight = clamp(p.weight - 0.2, 0.5, 999);
-    return { won: won, record: record };
+    if (kind === "hunt") p.best = Math.max(p.best, score);
+    if (counts) p.games++;
+    p.fun = clamp(p.fun + (counts ? 12 + Math.min(28, score / g.fun) : 0), 0, 100);
+    p.energy = clamp(p.energy - (counts ? 7 : 2), 0, 100);
+    p.food = clamp(p.food - (counts ? 3 : 0), 0, 100);
+    p.weight = clamp(p.weight - (counts ? 0.2 : 0), 0.5, 999);
+    return { won: won, counts: counts };
+  }
+
+  // -100 to 100, like the original's mood. Drives the weather. One badly neglected
+  // need spoils the mood even when the others are fine.
+  function happiness(p) {
+    var h = (p.food + p.fun + p.clean + p.energy + p.health) / 5 * 2 - 100;
+    [p.food, p.fun, p.clean, p.health].forEach(function (v) { if (v < 20) h -= 25; });
+    if (p.sick) h -= 40;
+    return clamp(h, -100, 100);
   }
 
   // Index into the pig's original faces.
@@ -215,6 +256,7 @@
   }
 
   root.PorkCore = {
+    TREE_GROW: TREE_GROW, GAMES: GAMES, price: price, harvest: harvest, happiness: happiness,
     MIN: MIN, DAY: DAY, MAX_POOPS: MAX_POOPS, FOODS: FOODS, STAGES: STAGES,
     newPet: newPet, cleanName: cleanName, sanitize: sanitize, age: age, stage: stage,
     advance: advance, feed: feed, wash: wash, scoop: scoop, toggleSleep: toggleSleep,
