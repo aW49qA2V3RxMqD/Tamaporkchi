@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clawdagotchi</title>
+<meta name="description" content="A pocket ASCII pig that lives in your browser.">
+<meta name="theme-color" id="themeColor" content="#000000">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 id="name">CLAWDAGOTCHI</h1>
+      <p id="info">&nbsp;</p>
+    </div>
+    <p class="purse"><b id="truffles">0</b> truffles</p>
+    <button type="button" id="b-menu">MENU</button>
+  </header>
+
+  <canvas id="screen" width="320" height="192" role="img" aria-label="Your pig. Tap it to pet it."></canvas>
+
+  <div class="controls">
+    <section class="stats" aria-label="Stats">
+      <div class="stat"><span>FOOD</span><div class="bar" id="s-food" role="meter" aria-label="FOOD" aria-valuemin="0" aria-valuemax="100"><i></i></div><b id="n-food"></b></div>
+      <div class="stat"><span>FUN</span><div class="bar" id="s-fun" role="meter" aria-label="FUN" aria-valuemin="0" aria-valuemax="100"><i></i></div><b id="n-fun"></b></div>
+      <div class="stat"><span>CLEAN</span><div class="bar" id="s-clean" role="meter" aria-label="CLEAN" aria-valuemin="0" aria-valuemax="100"><i></i></div><b id="n-clean"></b></div>
+      <div class="stat"><span>ENERGY</span><div class="bar" id="s-energy" role="meter" aria-label="ENERGY" aria-valuemin="0" aria-valuemax="100"><i></i></div><b id="n-energy"></b></div>
+      <div class="stat"><span>HEALTH</span><div class="bar" id="s-health" role="meter" aria-label="HEALTH" aria-valuemin="0" aria-valuemax="100"><i></i></div><b id="n-health"></b></div>
+    </section>
+
+    <nav class="actions" aria-label="Care">
+      <button type="button" id="b-feed">FEED</button>
+      <button type="button" id="b-play"><span id="b-play-t">PLAY</span></button>
+      <button type="button" id="b-wash">WASH</button>
+      <button type="button" id="b-scoop">SCOOP</button>
+      <button type="button" id="b-sleep"><span id="b-sleep-t">SLEEP</span></button>
+      <button type="button" id="b-meds">MEDS</button>
+    </nav>
+    <p id="saveWarning" hidden>This browser is blocking storage, so your pig can't be saved.</p>
+  </div>
+  <p id="live" class="sr" aria-live="polite"></p>
+</main>
+
+<dialog id="d-new" aria-labelledby="t-new">
+  <form id="newForm">
+    <h2 id="t-new">A PIGLET APPEARS</h2>
+    <label class="field">Name it
+      <input id="newName" maxlength="12" placeholder="PORKCHOP" autocomplete="off" spellcheck="false"></label>
+    <p>Feed it, wash it, scoop up after it and let it sleep. PLAY hunts truffles, which buy better food.
+      Tap the pig to pet it.</p>
+    <button type="submit">ADOPT</button>
+  </form>
+</dialog>
+
+<dialog id="d-feed" aria-labelledby="t-feed">
+  <h2 id="t-feed">TROUGH</h2>
+  <div id="foods" class="stack"></div>
+  <button type="button" data-close>BACK</button>
+</dialog>
+
+<dialog id="d-menu" aria-labelledby="t-menu">
+  <h2 id="t-menu">MENU</h2>
+  <label class="field">Name <input id="rename" maxlength="12" autocomplete="off" spellcheck="false"></label>
+  <label class="field">Theme <select id="theme"></select></label>
+  <label class="field">Pig colour <select id="pigColor"></select></label>
+  <label class="check"><input type="checkbox" id="filled"> Filled pig</label>
+  <label class="check"><input type="checkbox" id="sound"> Sound</label>
+  <p>Best truffle hunt: <b id="best">0</b></p>
+  <p>Keyboard: 1-6 for the buttons, P to pet, arrows to hunt.</p>
+  <label class="field">Backup code
+    <textarea id="backup" rows="2" autocomplete="off" spellcheck="false"></textarea></label>
+  <p id="backupMsg" role="status"></p>
+  <div class="row">
+    <button type="button" id="export">EXPORT</button>
+    <button type="button" id="import">IMPORT</button>
+  </div>
+  <div class="row">
+    <button type="button" id="reset">START OVER</button>
+    <button type="button" data-close>BACK</button>
+  </div>
+</dialog>
+
+<dialog id="d-dead" aria-labelledby="t-dead">
+  <h2 id="t-dead">HOG HEAVEN</h2>
+  <p id="deadText"></p>
+  <button type="button" id="again">NEW PIGLET</button>
+</dialog>
+
+<noscript>The pig needs JavaScript to live.</noscript>
+<script src="js/font.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pig.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

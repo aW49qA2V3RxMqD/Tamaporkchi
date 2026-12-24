@@ -1,0 +1,87 @@
+:root { --fg: rgb(255, 36, 82); --bg: #000; }
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 700 15px/1.35 ui-monospace, "Cascadia Mono", Consolas, Menlo, "Courier New", monospace;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  max-width: 640px; min-height: 100%; margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+           max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; justify-content: center; gap: 12px;
+}
+
+header { display: flex; align-items: center; gap: 12px; }
+header > div { flex: 1; min-width: 0; }
+h1 { font-size: 20px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#info { font-size: 12px; }
+.purse { font-size: 12px; text-align: right; }
+.purse b { font-size: 18px; display: block; line-height: 1; }
+
+#screen {
+  display: block; width: 100%; height: auto; aspect-ratio: 320 / 192;
+  border: 3px solid var(--fg);
+  image-rendering: pixelated; touch-action: none; user-select: none; -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.controls { display: flex; flex-direction: column; gap: 12px; }
+.stats { display: grid; gap: 6px; }
+.stat { display: grid; grid-template-columns: 58px 1fr 30px; align-items: center; gap: 8px; }
+.stats b { text-align: right; }
+.stats .low span, .stats .low b { background: var(--fg); color: var(--bg); padding: 0 3px; }
+
+.bar { height: 14px; border: 2px solid var(--fg); }
+.bar i { display: block; height: 100%; background: var(--fg); }
+
+.actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+button, input, select, textarea {
+  font: inherit; color: var(--fg); background: var(--bg);
+  border: 2px solid var(--fg); border-radius: 0;
+}
+button { min-height: 48px; padding: 6px 12px; cursor: pointer; touch-action: manipulation; }
+button.alert { background: var(--fg); color: var(--bg); }
+button:active:not(:disabled) { background: var(--fg); color: var(--bg); }
+@media (hover: hover) { button:hover:not(:disabled) { background: var(--fg); color: var(--bg); } }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+dialog {
+  margin: auto; width: min(400px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto;
+  background: var(--bg); color: var(--fg); border: 3px solid var(--fg); padding: 16px;
+}
+@supports (height: 100dvh) { dialog { max-height: calc(100dvh - 24px); } }
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+dialog[open], dialog form, .stack { display: flex; flex-direction: column; gap: 12px; }
+dialog p { font-size: 13px; }
+h2 { font-size: 18px; }
+.field { display: grid; gap: 4px; }
+.field input, .field select, .field textarea { width: 100%; padding: 8px; font-size: 16px; min-height: 44px; }
+.field textarea { resize: vertical; word-break: break-all; }
+::placeholder { color: var(--fg); opacity: .55; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.check input { width: 22px; height: 22px; accent-color: var(--fg); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#backupMsg:empty { display: none; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Wide enough for one row of buttons */
+@media (min-width: 560px) { .actions { grid-template-columns: repeat(6, 1fr); } .actions button { padding: 6px 2px; } }
+
+/* Phone held sideways: screen left, controls right */
+@media (orientation: landscape) and (max-height: 560px) {
+  main { max-width: 1000px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-content: center; gap: 8px 14px; }
+  header { grid-column: 1 / -1; }
+  #screen { width: min(100%, calc((100vh - 90px) * 320 / 192)); justify-self: center; }
+  .controls { gap: 8px; justify-content: center; }
+  .stats { gap: 2px; }
+  .actions { grid-template-columns: repeat(3, 1fr); }
+  .actions button { min-height: 44px; }
+}
