@@ -1,5 +1,12 @@
 # Clawdagotchi
 
+> **Credit where it's due:** the pig was created by [0ct0sec](https://github.com/0ct0sec), maker of
+> [M5PORKCHOP](https://github.com/0ct0sec/M5PORKCHOP). The art, the animations and most of its
+> lines come from there. Go give the original some love.
+>
+> **This game is vibe coded:** the code was written by Claude AI (Anthropic's Claude Code), from
+> a human's ideas, directions and feedback. Expect the odd quirk.
+
 An offline tamagotchi starring the ASCII pig from the CYD Porkchop project.
 Plain HTML, CSS and JavaScript: no build step, no dependencies, no network calls.
 
@@ -48,5 +55,6 @@ If you add or rename files, update the `FILES` list in `sw.js`.
 
 ## Credits
 
-Pig art, animations and phrases come from M5PORKCHOP by 0ct0 (MIT, see `PORKCHOP-LICENSE.txt`),
+Pig art, animations and phrases come from
+[M5PORKCHOP](https://github.com/0ct0sec/M5PORKCHOP) by 0ct0sec (MIT, see `PORKCHOP-LICENSE.txt`),
 by way of the CYD port. The font is from Adafruit GFX (BSD, see `FONT-LICENSE.txt`).
