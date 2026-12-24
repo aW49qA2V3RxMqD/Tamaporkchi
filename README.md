@@ -1,8 +1,8 @@
 # Clawdagotchi
 
-> **Credit where it's due:** the pig was created by [0ct0sec](https://github.com/0ct0sec), maker of
-> [M5PORKCHOP](https://github.com/0ct0sec/M5PORKCHOP). The art, the animations and most of its
-> lines come from there. Go give the original some love.
+> **Inspired by [M5PORKCHOP](https://github.com/0ct0sec/M5PORKCHOP), created by
+> [0ct0sec](https://github.com/0ct0sec).** The pig, its animations and most of its lines are their
+> work. [More about the project below.](#inspired-by-m5porkchop)
 >
 > **This game is vibe coded:** the code was written by Claude AI (Anthropic's Claude Code), from
 > a human's ideas, directions and feedback. Expect the odd quirk.
@@ -53,8 +53,66 @@ If you add or rename files, update the `FILES` list in `sw.js`.
 | `js/font.js` | The 5x7 font the pig is made of |
 | `sw.js`, `manifest.webmanifest` | Offline copy and install support when hosted |
 
+## Inspired by M5PORKCHOP
+
+Clawdagotchi would not exist without **[M5PORKCHOP](https://github.com/0ct0sec/M5PORKCHOP)**, a project
+created by **[0ct0sec](https://github.com/0ct0sec)**.
+
+### What is it?
+
+In its own words: *"A Wi-Fi packet sniffer with an RPG inside, for M5Stack Cardputer and Cardputer ADV."*
+
+It is open source firmware that turns the Cardputer, a pocket-sized ESP32-S3 computer with a keyboard and a
+small screen, into a learning tool for Wi-Fi security research. An ASCII pig lives on the screen and
+reacts to everything you do. It follows in the footsteps of
+[pwnagotchi](https://github.com/evilsocket/pwnagotchi), which its README credits as "the original".
+
+### The tool
+
+| Mode | What it does |
+| --- | --- |
+| **OINK MODE** | Actively hunts Wi-Fi handshakes and PMKIDs for security testing |
+| **DO NO HAM** | Listens only and transmits nothing |
+| **SGT WARHOG** | Maps networks with GPS while you move (wardriving), with WiGLE export |
+| **HOG ON SPECTRUM** | Shows a live view of the radio spectrum |
+| **PIGGY BLUES** | Sends Bluetooth LE notification spam |
+| **BACON** | Broadcasts fake Wi-Fi beacons |
+| **FILE XFER** | Manages the SD card's files from a web page |
+
+An optional ESP32-C5 add-on board gives the pig 5 GHz as well as 2.4 GHz.
+
+### The pig
+
+- **Moods:** its happiness goes up with captures, new networks and distance travelled, and down with
+  boredom, a low battery or a lost GPS signal. Seven faces show how it feels.
+- **Animations:** it blinks, sniffs, wiggles its ears, walks, jumps and pounces, on grass that moves with it.
+- **Weather:** the sky follows its mood, from clear to a full thunderstorm. Stars come out at night.
+- **RPG:** there are 50 levels, ranks from *SH0AT* to *B4C0NM4NC3R*, dozens of achievements, and three new
+  challenges at every boot.
+
+It is all written like an old hacker zine, with a very opinionated pig and a horse that may be a barn.
+The [original README](https://github.com/0ct0sec/M5PORKCHOP#readme) is worth reading for that alone.
+
+> M5PORKCHOP is for educational and authorized use only: use it on your own systems or with explicit
+> written permission. Some modes transmit and can disrupt nearby devices.
+
+### What Clawdagotchi takes from it
+
+The pig's faces, body, grass, animations, themes and most of its phrases. They were adapted from the
+version for the ESP32 "Cheap Yellow Display" (CYD),
+[Porkchop-cyd-Port](https://github.com/Xombi3/Porkchop-cyd-Port) by xom.
+
+**None of the Wi-Fi or Bluetooth features are here.** Clawdagotchi is only a virtual pet: it doesn't scan,
+capture or send anything. The tamagotchi part (feeding, washing, sleeping, growing up, the truffle hunt)
+was made for this game. It is a fan project, not an official part of M5PORKCHOP.
+
+**If you like the pig, go and star [the original](https://github.com/0ct0sec/M5PORKCHOP), or
+[buy 0ct0sec a coffee](https://buymeacoffee.com/0ct0).**
+
 ## Credits
 
-Pig art, animations and phrases come from
-[M5PORKCHOP](https://github.com/0ct0sec/M5PORKCHOP) by 0ct0sec (MIT, see `PORKCHOP-LICENSE.txt`),
-by way of the CYD port. The font is from Adafruit GFX (BSD, see `FONT-LICENSE.txt`).
+- **Original project and pig:** [M5PORKCHOP](https://github.com/0ct0sec/M5PORKCHOP) by
+  [0ct0sec](https://github.com/0ct0sec) (MIT, see `PORKCHOP-LICENSE.txt`)
+- **CYD port:** [Porkchop-cyd-Port](https://github.com/Xombi3/Porkchop-cyd-Port) by xom
+- **Font:** Adafruit GFX 5x7 (BSD, see `FONT-LICENSE.txt`)
+- **Code:** Claude AI, vibe coded with a human
