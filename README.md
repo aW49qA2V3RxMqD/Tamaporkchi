@@ -50,6 +50,14 @@ phone's home screen and works offline after the first visit.
 
 If you add or rename files, update the `FILES` list in `sw.js`.
 
+## How the code works
+
+The [interactive guide](https://aw49qa2v3rxmqd.github.io/Tamaporkchi/docs/) explains the game feature by feature:
+click one to get a plain explanation, a live demo and the real code. It's also in this repo: open `docs/index.html`.
+
+After changing the game's code, run `node docs/update-source.js` to refresh the code shown in the local guide.
+The online guide always shows the current files.
+
 ## Files
 
 | File | What it does |
@@ -61,6 +69,7 @@ If you add or rename files, update the `FILES` list in `sw.js`.
 | `js/games.js` | The three mini-games |
 | `js/game.js` | Buttons, input, sound, saving |
 | `js/font.js` | The 5x7 font the pig is made of |
+| `docs/` | The interactive guide to the code |
 | `sw.js`, `manifest.webmanifest` | Offline copy and install support when hosted |
 
 ## Inspired by M5PORKCHOP
