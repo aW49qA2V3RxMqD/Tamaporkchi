@@ -3,8 +3,9 @@
 An offline tamagotchi starring the ASCII pig from the CYD Porkchop project.
 Plain HTML, CSS and JavaScript: no build step, no dependencies, no network calls.
 
-    (^ 00)
-    (    )z
+      ^  ^
+     (^ 00)
+    z(    )
 
 ## Play
 
