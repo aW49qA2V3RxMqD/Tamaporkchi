@@ -42,6 +42,15 @@ The pig is saved in the browser's local storage, so each browser and device has 
 Clearing site data deletes it. Use MENU > EXPORT / IMPORT to back it up or move it,
 including from the local file to the hosted version.
 
+## Privacy
+
+- The pig, rank and settings are saved only in your browser. There are no accounts, ads, cookies, trackers or
+  outside files, and a Content Security Policy stops the page from connecting to any other site.
+- The website is hosted by GitHub, which can log visits, including IP addresses, like any web host. See
+  [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- Backup codes aren't encrypted. They hold the pig's name, dates and progress.
+- MENU > DELETE ALL DATA erases everything the game saved in that browser.
+
 ## Host on GitHub Pages
 
 Push the contents of this folder to a repository, then in Settings > Pages choose

@@ -207,7 +207,8 @@ window.FEATURES = [
   how: ["The pig is a plain object. <code>JSON.stringify</code> turns it into text and <code>JSON.parse</code> turns it back.",
     "It's saved after every action, every 15 seconds, and when you leave the page.",
     "A save is never trusted. <code>sanitize</code> checks each value, so a damaged save can't break the game.",
-    "A backup code is the same text, wrapped so it can be copied safely."],
+    "A backup code is the same text, wrapped so it can be copied safely. It isn't encrypted.",
+    "DELETE ALL DATA in the menu removes all three saves: the pig, your progress and your settings."],
   code: [{ file: "js/game.js", at: "function write(key, value)", notes: [["localStorage.setItem", "The actual save."], ["canSave = false", "Some browsers block storage. The game keeps running and shows a warning."]] },
     { file: "js/core.js", at: "function sanitize(raw, now)", notes: [
       ["var p = newPet", "Starts from a healthy new pig, then copies over only the values that make sense."],

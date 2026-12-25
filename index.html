@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Only this site's own files may load, and nothing can be sent elsewhere. "file:" is for playing from disk. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tamaporkchi</title>
 <meta name="description" content="A pocket ASCII pig that lives in your browser.">
@@ -106,8 +108,17 @@
   </div>
   <div class="row">
     <button type="button" id="reset">START OVER</button>
-    <button type="button" data-close>BACK</button>
+    <button type="button" id="wipe">DELETE ALL DATA</button>
   </div>
+  <details>
+    <summary>Privacy</summary>
+    <p>Your pig, rank and settings are saved only in this browser. The game has no accounts, ads, cookies or
+      tracking, and sends nothing about you anywhere.</p>
+    <p>If you play on the website, GitHub hosts it and can log visits, including IP addresses, like any web host.</p>
+    <p>A backup code isn't encrypted: anyone who has it can read your pig's name, dates and progress.</p>
+    <p>DELETE ALL DATA erases everything the game saved in this browser.</p>
+  </details>
+  <button type="button" data-close>BACK</button>
 </dialog>
 
 <dialog id="d-dead" aria-labelledby="t-dead">

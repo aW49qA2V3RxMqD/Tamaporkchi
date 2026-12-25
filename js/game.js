@@ -443,6 +443,16 @@
     if (!confirm("Say goodbye to " + pet.name + " and start over? You keep your rank and trophies.")) return;
     $("d-menu").close(); openDialog("d-new");
   };
+  function forget() {
+    pet = null;                  // from here on, save() does nothing
+    [PET_KEY, PROG_KEY, SET_KEY].forEach(function (k) {
+      try { localStorage.removeItem(k); } catch (e) { /* storage is blocked: nothing was saved */ }
+    });
+    location.reload();
+  }
+  $("wipe").onclick = function () {
+    if (confirm("Delete your pig, rank, trophies and settings from this browser? This can't be undone.")) forget();
+  };
   document.querySelectorAll("[data-close]").forEach(function (b) {
     b.onclick = function () { b.closest("dialog").close(); };
   });
@@ -513,6 +523,8 @@
   window.addEventListener("pagehide", save);
   // Another tab changed the pig: follow it instead of overwriting it.
   window.addEventListener("storage", function (e) {
+    // Everything was deleted in another tab: don't save it back from this one.
+    if (e.key === null || (e.key === PET_KEY && e.newValue === null)) return forget();
     if (scene.game) return;
     if (e.key === PROG_KEY) { prog = G.sanitize(read(PROG_KEY), pet); return render(); }
     if (e.key !== PET_KEY) return;
